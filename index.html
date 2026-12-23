@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f2e9">
+  <title>A Celebration of Love | Wedding Invitation</title>
+  <meta name="description" content="Join us as we celebrate the wedding of [Bride] and [Groom].">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <a class="monogram" href="#home" aria-label="Back to top">B <span>&</span> G</a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#story">Our Story</a><a href="#events">Celebrations</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="ornament">✦ &nbsp; Together with their families &nbsp; ✦</div>
+      <p class="eyebrow">JOYFULLY INVITE YOU TO CELEBRATE</p>
+      <h1><span>[Bride's Name]</span><em>&</em><span>[Groom's Name]</span></h1>
+      <p class="hero-copy">Two families, two hearts, and one beautiful beginning.</p>
+      <div class="hero-rule"><span>❧</span></div>
+      <p class="date-line">[Wedding Date] <i>·</i> [City, State]</p>
+      <a class="primary-btn" href="#events">Explore the celebrations</a>
+      <div class="countdown-wrap">
+        <p class="eyebrow">THE CELEBRATION BEGINS IN</p>
+        <div class="countdown" id="countdown">
+          <div><strong id="days">00</strong><span>Days</span></div>
+          <div><strong id="hours">00</strong><span>Hours</span></div>
+          <div><strong id="minutes">00</strong><span>Minutes</span></div>
+          <div><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro section" id="story">
+      <p class="eyebrow">A NOTE FROM OUR FAMILIES</p>
+      <h2>A celebration of love,<br><em>tradition & togetherness.</em></h2>
+      <p class="section-copy">With the blessings of our elders and the love of our families, we invite you to be part of the festivities as we begin this new chapter together.</p>
+      <div class="family-grid">
+        <article class="family-card">
+          <div class="portrait-placeholder">✧</div>
+          <p class="eyebrow">THE BRIDE</p><h3>[Bride's Name]</h3>
+          <p>[Add a few warm lines about the bride: her personality, interests, or a little family note.]</p>
+          <small>Daughter of [Parents' Names]</small>
+        </article>
+        <article class="family-card">
+          <div class="portrait-placeholder">✧</div>
+          <p class="eyebrow">THE GROOM</p><h3>[Groom's Name]</h3>
+          <p>[Add a few warm lines about the groom: his personality, interests, or a little family note.]</p>
+          <small>Son of [Parents' Names]</small>
+        </article>
+      </div>
+      <p class="family-note">With love, the [Bride's Family] & [Groom's Family]</p>
+    </section>
+
+    <section class="events-section section" id="events">
+      <p class="eyebrow">SAVE THE DATES</p><h2>The wedding <em>celebrations</em></h2>
+      <p class="section-copy">Every celebration is more special with you by our side. We cannot wait to make memories together.</p>
+      <div class="event-grid" id="event-list"></div>
+      <a class="outline-btn" href="itinerary.txt" download>↓ &nbsp; Download wedding itinerary</a>
+    </section>
+
+    <section class="venue-section section" id="venue">
+      <p class="eyebrow">WE CAN'T WAIT TO WELCOME YOU</p><h2>Find your <em>way to us</em></h2>
+      <div class="venue-card">
+        <div class="venue-art">❧</div>
+        <div><h3>[Main Venue Name]</h3><p>[Full venue address, city, state, PIN code]</p><p class="venue-date">[Wedding Date]</p>
+          <a class="primary-btn" id="map-link" href="https://maps.google.com" target="_blank" rel="noopener">Get directions ↗</a></div>
+      </div>
+    </section>
+
+    <section class="rsvp-section section" id="rsvp">
+      <p class="eyebrow">KINDLY RESPOND</p><h2>Will you <em>join us?</em></h2>
+      <p class="section-copy">Please let us know which celebrations you can attend. Submit one response per household or guest group.</p>
+      <form id="rsvp-form" class="rsvp-form">
+        <div class="form-grid">
+          <label>Full name<input name="name" autocomplete="name" required placeholder="Your name"></label>
+          <label>Mobile number<input name="phone" autocomplete="tel" type="tel" required placeholder="+91"></label>
+          <label>Email address <span>(optional)</span><input name="email" autocomplete="email" type="email" placeholder="you@example.com"></label>
+          <label>Number of guests<input name="guestCount" type="number" min="1" max="30" value="1" required></label>
+        </div>
+        <fieldset><legend>Select the events you will attend</legend><div id="rsvp-events" class="event-checks"></div></fieldset>
+        <label>Any note for the family? <span>(optional)</span><textarea name="message" rows="3" placeholder="A message, dietary note, or anything we should know..."></textarea></label>
+        <button class="primary-btn submit-btn" type="submit">Send my RSVP</button>
+        <p class="form-status" id="form-status" role="status"></p>
+        <p class="privacy-note">Your details will only be used by the families to coordinate the wedding celebrations.</p>
+      </form>
+    </section>
+
+    <section class="gallery-section section" id="gallery">
+      <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p><h2>A glimpse of the <em>celebration</em></h2>
+      <p class="section-copy">A few memories and moments close to our hearts. Replace these sample images with your own photographs.</p>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Wedding floral decor">
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85" alt="Wedding table details">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85" alt="Wedding celebration">
+      </div>
+    </section>
+
+    <section class="contact-section section" id="contact">
+      <p class="eyebrow">HERE TO HELP</p><h2>Need a little <em>assistance?</em></h2>
+      <p class="section-copy">For travel, accommodation, or event-related questions, please reach out to our family coordinators.</p>
+      <div class="contact-grid">
+        <div><span>FAMILY COORDINATOR</span><strong>[Contact Person 1]</strong><a href="tel:[PhoneNumber1]">[Phone Number]</a></div>
+        <div><span>FAMILY COORDINATOR</span><strong>[Contact Person 2]</strong><a href="tel:[PhoneNumber2]">[Phone Number]</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="footer-mark">B <span>&</span> G</div><p>With love, [Bride's Family] & [Groom's Family]</p><small>WE LOOK FORWARD TO CELEBRATING WITH YOU</small></footer>
+  <script src="config.js"></script><script src="script.js"></script>
+</body>
+</html>
