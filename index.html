@@ -1,29 +1,356 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f0e5"><title>A Royal Wedding Affair</title>
-  <meta name="description" content="A royal celebration of love, family and togetherness.">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Royal Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+
+body {
+ background:#f8f1e7;
+ color:#553c29;
+ font-family:'Poppins',sans-serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+.hero {
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:35px 20px;
+ background:
+ radial-gradient(ellipse at center,#fffaf0 0%,#f1dfc5 100%);
+ border:12px double #b18a49;
+ outline:5px solid #f8f1e7;
+ outline-offset:-23px;
+ position:relative;
+ animation:fadeIn 2s ease;
+}
+
+.hero:before,.hero:after {
+ content:"✧";
+ position:absolute;
+ color:#b18a49;
+ font-size:55px;
+}
+.hero:before {top:35px;left:35px;}
+.hero:after {bottom:35px;right:35px;}
+
+.ornament {
+ font-size:30px;
+ color:#b18a49;
+ letter-spacing:12px;
+ margin:20px;
+}
+
+.small {
+ letter-spacing:5px;
+ text-transform:uppercase;
+ font-size:11px;
+ color:#947344;
+}
+
+h1 {
+ font-family:'Great Vibes',cursive;
+ font-size:clamp(55px,10vw,100px);
+ font-weight:400;
+ color:#986d37;
+ margin:22px 0;
+}
+
+.names {
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(30px,6vw,55px);
+ color:#68462c;
+}
+
+.amp {
+ font-family:'Great Vibes',cursive;
+ font-size:48px;
+ color:#b18a49;
+}
+
+.date {
+ font-family:'Cormorant Garamond',serif;
+ font-size:25px;
+ margin:25px;
+ letter-spacing:3px;
+}
+
+button {
+ background:#98713e;
+ color:white;
+ border:none;
+ padding:13px 25px;
+ border-radius:30px;
+ cursor:pointer;
+ font-family:inherit;
+ margin:12px;
+ transition:.3s;
+}
+button:hover {background:#654426;transform:scale(1.05);}
+
+section {
+ padding:85px 20px;
+}
+
+h2 {
+ font-family:'Great Vibes',cursive;
+ font-size:55px;
+ color:#98713e;
+ margin-bottom:20px;
+ font-weight:400;
+}
+
+.divider {
+ color:#b18a49;
+ font-size:25px;
+ margin:25px;
+}
+
+#countdown {
+ display:flex;
+ justify-content:center;
+ gap:18px;
+ flex-wrap:wrap;
+ margin:35px;
+}
+
+.time {
+ background:#fffaf0;
+ border:1px solid #c3a36c;
+ padding:20px;
+ min-width:85px;
+}
+.time strong {
+ display:block;
+ font-size:30px;
+ font-family:'Cormorant Garamond',serif;
+}
+.time span {font-size:10px;letter-spacing:2px;}
+
+.events {
+ background:#efe1ce;
+}
+.event {
+ padding:25px;
+ margin:18px auto;
+ max-width:450px;
+ border:1px solid #b18a49;
+ background:#fffaf0;
+}
+.event h3 {
+ font-family:'Cormorant Garamond',serif;
+ font-size:27px;
+ color:#98713e;
+ margin-bottom:8px;
+}
+
+.gallery {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:15px;
+ max-width:900px;
+ margin:35px auto;
+}
+.gallery img {
+ width:100%;
+ height:260px;
+ object-fit:cover;
+ border:5px solid #fffaf0;
+ box-shadow:0 4px 15px #bba98b;
+ transition:.5s;
+}
+.gallery img:hover {transform:scale(1.04);}
+
+footer {
+ background:#684b32;
+ color:#fff4e3;
+ padding:45px 15px;
+ font-family:'Cormorant Garamond',serif;
+ font-size:22px;
+}
+
+@keyframes fadeIn {
+ from {opacity:0;transform:translateY(20px);}
+ to {opacity:1;transform:translateY(0);}
+}
+
+@keyframes float {
+ 0%,100% {transform:translateY(0);}
+ 50% {transform:translateY(-12px);}
+}
+
+.flower {
+ position:fixed;
+ top:-30px;
+ color:#b18a49;
+ pointer-events:none;
+ animation:fall linear infinite;
+ z-index:5;
+}
+@keyframes fall {
+ to {transform:translateY(110vh) rotate(360deg);}
+}
+
+</style>
 </head>
+
 <body>
-  <div class="page-frame" aria-hidden="true"></div>
-  <div class="intro-screen" id="intro-screen">
-    <div class="intro-card"><div class="intro-kicker">A royal invitation</div><div class="intro-monogram">B <i>&</i> G</div><div class="intro-rule">✦ ❧ ✦</div><p>TWO FAMILIES · ONE BEAUTIFUL BEGINNING</p><button id="open-invitation" class="seal-button" type="button" aria-label="Open wedding invitation"><span>OPEN<br>INVITATION</span></button><small>Tap to unveil the celebration</small></div>
-  </div>
-  <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" title="Play wedding music">♫ <span>Play music</span></button>
-  <audio id="wedding-audio" loop preload="none" src="wedding-music.mp3"></audio>
-  <header class="site-header"><a class="monogram" href="#home">B <span>&</span> G</a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav-links"><a href="#story">Our story</a><a href="#events">Celebrations</a><a href="#venue">Venue</a><a href="#gallery">Gallery</a><a href="#rsvp">RSVP</a></nav></header>
-  <main>
-    <section class="hero" id="home"><div class="arch arch-one"></div><div class="arch arch-two"></div><div class="hero-content reveal"><div class="ornament">✦ &nbsp; Together with their families &nbsp; ✦</div><p class="eyebrow">REQUEST THE HONOUR OF YOUR PRESENCE</p><div class="hero-monogram">B <i>&</i> G</div><h1><span>[Bride's Name]</span><em>&</em><span>[Groom's Name]</span></h1><p class="hero-copy">Two hearts, two families, and a lifetime of beautiful beginnings.</p><div class="flourish">❧ ━━━━━ ✧ ━━━━━ ❧</div><p class="date-line">[Wedding Date] <i>·</i> [City, State]</p><a class="primary-btn" href="#events">Discover the celebrations <span>↗</span></a><div class="countdown-wrap"><p class="eyebrow">THE CELEBRATION BEGINS IN</p><div class="countdown"><div><strong id="days">00</strong><span>Days</span></div><div><strong id="hours">00</strong><span>Hours</span></div><div><strong id="minutes">00</strong><span>Minutes</span></div><div><strong id="seconds">00</strong><span>Seconds</span></div></div></div></div></section>
-    <section class="intro section" id="story"><div class="section-emblem">❧</div><p class="eyebrow">A NOTE FROM OUR FAMILIES</p><h2>A celebration of love,<br><em>tradition & togetherness.</em></h2><p class="section-copy">With the blessings of our elders and the love of our families, we invite you to be part of the festivities as we begin this beautiful new chapter.</p><div class="family-grid"><article class="family-card reveal"><div class="portrait-placeholder">✧</div><p class="eyebrow">THE BRIDE</p><h3>[Bride's Name]</h3><p>[Add a few warm lines about the bride and her family.]</p><small>Daughter of [Parents' Names]</small></article><article class="family-card reveal"><div class="portrait-placeholder">✧</div><p class="eyebrow">THE GROOM</p><h3>[Groom's Name]</h3><p>[Add a few warm lines about the groom and his family.]</p><small>Son of [Parents' Names]</small></article></div><p class="family-note">With love, [Bride's Family] & [Groom's Family]</p></section>
-    <section class="events-section section" id="events"><div class="section-emblem">✦</div><p class="eyebrow">SAVE THE DATES</p><h2>The wedding <em>celebrations</em></h2><p class="section-copy">Every celebration is more special with you by our side. We cannot wait to make memories together.</p><div class="event-grid" id="event-list"></div><a class="outline-btn" href="itinerary.txt" download>↓ &nbsp; Download wedding itinerary</a></section>
-    <section class="venue-section section" id="venue"><div class="section-emblem">❧</div><p class="eyebrow">WE CAN'T WAIT TO WELCOME YOU</p><h2>Find your <em>way to us</em></h2><div class="venue-card reveal"><div class="venue-art">♜</div><div><h3>[Main Venue Name]</h3><p>[Full venue address, city, state, PIN code]</p><p class="venue-date">[Wedding Date]</p><a class="primary-btn" id="map-link" href="https://maps.google.com" target="_blank" rel="noopener">Get directions ↗</a></div></div></section>
-    <section class="gallery-section section" id="gallery"><div class="section-emblem">✧</div><p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p><h2>A glimpse of the <em>celebration</em></h2><p class="section-copy">A few moments close to our hearts. Replace these sample photographs with your own.</p><div class="gallery-grid"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=88" alt="Elegant wedding floral decor"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=88" alt="Wedding table details"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=88" alt="Wedding celebration"></div></section>
-    <section class="rsvp-section section" id="rsvp"><div class="section-emblem">❧</div><p class="eyebrow">KINDLY RESPOND</p><h2>Will you <em>join us?</em></h2><p class="section-copy">Please let us know which celebrations you can attend.</p><form id="rsvp-form" class="rsvp-form"><div class="form-grid"><label>Full name<input name="name" autocomplete="name" required placeholder="Your name"></label><label>Mobile number<input name="phone" autocomplete="tel" type="tel" required placeholder="+91"></label><label>Email address <span>(optional)</span><input name="email" autocomplete="email" type="email" placeholder="you@example.com"></label><label>Number of guests<input name="guestCount" type="number" min="1" max="30" value="1" required></label></div><fieldset><legend>Select the events you will attend</legend><div id="rsvp-events" class="event-checks"></div></fieldset><label>Any note for the family? <span>(optional)</span><textarea name="message" rows="3" placeholder="A message or anything we should know..."></textarea></label><button class="primary-btn submit-btn" type="submit">Send my RSVP</button><p class="form-status" id="form-status" role="status"></p><p class="privacy-note">Your details will only be used by the families to coordinate the celebrations.</p></form></section>
-    <section class="contact-section section" id="contact"><div class="section-emblem">✦</div><p class="eyebrow">HERE TO HELP</p><h2>Need a little <em>assistance?</em></h2><p class="section-copy">For travel, accommodation, or event-related questions, please reach out to our family coordinators.</p><div class="contact-grid"><div><span>FAMILY COORDINATOR</span><strong>[Contact Person 1]</strong><a href="tel:[PhoneNumber1]">[Phone Number]</a></div><div><span>FAMILY COORDINATOR</span><strong>[Contact Person 2]</strong><a href="tel:[PhoneNumber2]">[Phone Number]</a></div></div></section>
-  </main><footer><div class="footer-mark">B <span>&</span> G</div><div class="footer-flourish">✧ ❧ ✧</div><p>With love, [Bride's Family] & [Groom's Family]</p><small>WE LOOK FORWARD TO CELEBRATING WITH YOU</small></footer>
-  <script src="config.js"></script><script src="script.js"></script>
-</body></html>
+
+<div class="hero">
+ <div class="ornament">✧ ❀ ✧</div>
+ <p class="small">Together with their families</p>
+
+ <h1>Wedding Invitation</h1>
+
+ <p class="small">Request the pleasure of your company at the wedding celebration of</p>
+
+ <div class="names">[Bride's Name]</div>
+ <div class="amp">&</div>
+ <div class="names">[Groom's Name]</div>
+
+ <div class="ornament">❧ ✧ ❧</div>
+
+ <p class="date">[Wedding Date]</p>
+ <p class="small">[Wedding Venue and City]</p>
+
+ <button onclick="document.getElementById('celebration').scrollIntoView({behavior:'smooth'})">
+ Discover the Celebration ↓
+ </button>
+
+ <button onclick="toggleMusic()" id="musicButton">♫ Play Music</button>
+</div>
+
+<section id="celebration">
+ <h2>Counting the Moments</h2>
+ <p class="small">Until we celebrate forever</p>
+ <div id="countdown"></div>
+ <div class="divider">✧ ❀ ✧</div>
+ <p>Two hearts, one beautiful journey, and a lifetime of memories.</p>
+</section>
+
+<section class="events" id="events">
+ <h2>The Wedding Celebrations</h2>
+ <div class="divider">❧</div>
+
+ <div class="event">
+  <h3>Mehendi</h3>
+  <p>[Date & Time]</p>
+  <p>[Venue]</p>
+ </div>
+
+ <div class="event">
+  <h3>Sangeet</h3>
+  <p>[Date & Time]</p>
+  <p>[Venue]</p>
+ </div>
+
+ <div class="event">
+  <h3>Wedding Ceremony</h3>
+  <p>[Date & Time]</p>
+  <p>[Venue]</p>
+ </div>
+
+ <div class="event">
+  <h3>Reception</h3>
+  <p>[Date & Time]</p>
+  <p>[Venue]</p>
+ </div>
+</section>
+
+<section id="gallery">
+ <h2>Our Beautiful Moments</h2>
+ <p class="small">A glimpse into the celebrations</p>
+
+ <div class="gallery">
+  <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Wedding celebration">
+  <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600" alt="Wedding couple">
+  <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=600" alt="Wedding flowers">
+ </div>
+</section>
+
+<section>
+ <div class="ornament">✧ ❀ ✧</div>
+ <h2>With Love & Blessings</h2>
+ <p>We can't wait to celebrate this beautiful beginning with you.</p>
+ <div class="divider">❧</div>
+ <p class="small">Your presence will make our celebration complete.</p>
+</section>
+
+<footer>
+ Forever begins here ♡
+ <p style="font-size:13px;margin-top:15px;">Made with love</p>
+</footer>
+
+<audio id="weddingMusic" loop>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function toggleMusic() {
+ const music=document.getElementById('weddingMusic');
+ const button=document.getElementById('musicButton');
+
+ if(music.paused) {
+  music.play().then(()=>button.innerText="♫ Pause Music")
+  .catch(()=>alert("Please add your music.mp3 file to the repository."));
+ } else {
+  music.pause();
+  button.innerText="♫ Play Music";
+ }
+}
+
+// Replace with your wedding date and time
+const weddingDate = new Date("2027-02-14T18:00:00").getTime();
+
+function updateCountdown() {
+ const now=Date.now();
+ const distance=weddingDate-now;
+ const el=document.getElementById("countdown");
+
+ if(distance<=0) {
+  el.innerHTML="The celebrations have begun! ♡";
+  return;
+ }
+
+ const days=Math.floor(distance/86400000);
+ const hours=Math.floor(distance/3600000)%24;
+ const minutes=Math.floor(distance/60000)%60;
+ const seconds=Math.floor(distance/1000)%60;
+
+ el.innerHTML=[
+  ["Days",days],
+  ["Hours",hours],
+  ["Minutes",minutes],
+  ["Seconds",seconds]
+ ].map(([label,value])=>
+ `<div class="time"><strong>${value}</strong><span>${label}</span></div>`
+ ).join("");
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// Floating golden petals
+for(let i=0;i<18;i++) {
+ const flower=document.createElement("div");
+ flower.className="flower";
+ flower.innerHTML=["✧","❀","✿"][i%3];
+ flower.style.left=Math.random()*100+"vw";
+ flower.style.animationDuration=(8+Math.random()*12)+"s";
+ flower.style.animationDelay=(-Math.random()*15)+"s";
+ flower.style.fontSize=(12+Math.random()*15)+"px";
+ document.body.appendChild(flower);
+}
+</script>
+
+</body>
+</html>
