@@ -37,6 +37,30 @@ function updateCountdown(){
 }
 updateCountdown(); setInterval(updateCountdown,1000);
 
+// Royal invitation opening and gentle reveal animations.
+const intro = $("intro-screen");
+$("open-invitation").addEventListener("click", () => {
+  intro.classList.add("closed");
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  // Browsers require a guest gesture before audio can play.
+  startMusic();
+});
+const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+}), {threshold: 0.12});
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+const audio = $("wedding-audio");
+const musicButton = $("music-toggle");
+async function startMusic() {
+  try { await audio.play(); musicButton.setAttribute("aria-pressed", "true"); musicButton.innerHTML = '♫ <span>Pause music</span>'; }
+  catch { musicButton.setAttribute("aria-pressed", "false"); musicButton.innerHTML = '♫ <span>Play music</span>'; }
+}
+musicButton.addEventListener("click", async () => {
+  if (audio.paused) await startMusic();
+  else { audio.pause(); musicButton.setAttribute("aria-pressed", "false"); musicButton.innerHTML = '♫ <span>Play music</span>'; }
+});
+
 const menu = document.querySelector(".menu-toggle");
 menu.addEventListener("click",()=>{const nav=document.querySelector(".nav-links");const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
 document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".nav-links").classList.remove("open")));
