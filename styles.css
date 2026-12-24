@@ -124,3 +124,25 @@ html {
 ::-webkit-scrollbar-track {
   background: var(--ivory);
 }
+
+/* ROYAL TYPOGRAPHY */
+
+h1, h2, h3, .hero-title {
+  font-family: 'Cinzel', serif;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+p, li, label, input, textarea {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+h1 {
+  letter-spacing: 4px;
+}
+
+h2 {
+  letter-spacing: 2px;
+}
